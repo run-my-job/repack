@@ -1,18 +1,10 @@
 name: Test
 
-on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'website/**'
-  pull_request:
-    paths-ignore:
-      - 'website/**'
-  workflow_dispatch:
+on: push
 
 jobs:
   verify:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         node_version: ['18', '20', '22.6']
